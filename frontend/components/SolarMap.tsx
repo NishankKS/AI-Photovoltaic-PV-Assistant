@@ -1,7 +1,7 @@
 "use client";
 // Google Solar satellite + panel overlay and 3D building view. The number of panels drawn is
 // controlled by `panelCount` (driven by the configurator variant the user selects).
-// Adapted from aditya-ladawa/solarPV (credited in README).
+// Ported from NishankKS/GoogleSolar-GeoCoding (see docs/credits.md).
 import { importLibrary, setOptions } from "@googlemaps/js-api-loader";
 import { useEffect, useRef, useState } from "react";
 import type { BuildingInsights, SolarLatLng } from "@/lib/types";

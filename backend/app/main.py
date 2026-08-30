@@ -38,6 +38,11 @@ SAMPLE_ROOF = Path(__file__).resolve().parent.parent.parent / "frontend" / "publ
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if settings.enable_llm and not settings.openrouter_api_key:
+        raise RuntimeError(
+            "ENABLE_LLM=true but OPENROUTER_API_KEY is not set. Set OPENROUTER_API_KEY in "
+            "backend/.env, or set ENABLE_LLM=false to run fully offline (cached/deterministic answers)."
+        )
     STATE["rules"] = load_rules()
     yield
     STATE.clear()

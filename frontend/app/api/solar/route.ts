@@ -1,5 +1,6 @@
 // Google Solar building-insights route (geocode + buildingInsights:findClosest) with a mock
-// fallback when no GOOGLE_API_KEY is set. Adapted from aditya-ladawa/solarPV (credited in README).
+// fallback when no GOOGLE_API_KEY is set. Ported from NishankKS/GoogleSolar-GeoCoding (see
+// docs/credits.md).
 import { NextRequest, NextResponse } from "next/server";
 
 type LatLng = { latitude: number; longitude: number };

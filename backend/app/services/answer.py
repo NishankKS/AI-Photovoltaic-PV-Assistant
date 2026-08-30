@@ -102,6 +102,12 @@ def _doc_citations(names: set[str]) -> list[Citation]:
 
 def _template_answer(ctx: ProjectContext, buckets: dict[str, list[KBRule]], lang: str) -> str:
     out: list[str] = []
+    if any(buckets.values()):
+        out.append(t(lang,
+                     "No specific cached answer for this question — showing all rules currently "
+                     "relevant to your project.",
+                     "Keine spezifische zwischengespeicherte Antwort auf diese Frage — hier alle "
+                     "aktuell für Ihr Projekt relevanten Regeln."))
     if buckets["applicable"]:
         out.append(t(lang, "**Currently valid for your project:**", "**Aktuell geltend für Ihr Projekt:**"))
         for r in buckets["applicable"]:

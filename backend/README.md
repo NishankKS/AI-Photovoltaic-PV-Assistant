@@ -5,9 +5,9 @@ architecture.
 
 ```bash
 uv venv && uv pip install -e .
-cp .env.example .env            # OPENROUTER_API_KEY
+cp .env.example .env            # runs as-is; ENABLE_LLM defaults to false (no key needed)
 uv run uvicorn app.main:app --reload --port 8000
 uv run pytest
 ```
 
-Endpoints: `/health` `/rules` `/context` `/assess` `/answer` `/vision/roof`.
+Endpoints: `/health` `/rules` `/context` `/assess` `/configure` `/answer` `/vision/roof`.
